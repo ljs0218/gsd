@@ -14,6 +14,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-core%20%C2%B7%20sheet%20%C2%B7%20cli-3178C6?logo=typescript&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-reader-DEA584?logo=rust&logoColor=black)
 ![Lua](https://img.shields.io/badge/Lua%205.1%20%2F%20LuaJIT-reader-2C2D72?logo=lua&logoColor=white)
+![C#](https://img.shields.io/badge/C%23%20%2F%20Unity-reader-512BD4?logo=dotnet&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pre--release-orange)
 
 <img src="docs/assets/editor.png" alt="GSD 编辑器：在怪物表中打开掉落子表" width="900">
@@ -146,6 +147,7 @@ pnpm --filter gsd-editor dev
 | [`@gsd/sheet`](packages/sheet) | React | `<GsdBook>` — 以标签页表格编辑单个文件，嵌套内容用弹出层，输出规范文本 |
 | [`gsd`](packages/rust) | Rust | 读取：`gsd::parse(text)` → `serde_json::Value`，`gsd::from_str::<T>(text)` |
 | [`gsd.lua`](packages/lua) | Lua 5.1 / LuaJIT | 读取：`gsd.decode(text)` → 与 JSON 读取器相同的树 |
+| [`com.ljs0218.gsd`](packages/csharp) | C# / Unity | 读取：`Gsd.Parse(text)` → 与 JSON 读取器相同的树（`Dictionary<string, object>`、`List<object>` 等），Unity 包（netstandard2.1 / C# 9） |
 | [GSD 编辑器](apps/editor) | Electron | 桌面应用：打开文件或文件夹、以表格编辑、撤销、保存、引用检查 |
 
 ```tsx
@@ -156,10 +158,17 @@ import "@gsd/sheet/style.css";
          refs={(kind) => refOptions(ws, "items.gsd", kind)} theme="dark" />
 ```
 
+```csharp
+using GsdFormat;   // Unity：在 Packages/manifest.json 中加入 "com.ljs0218.gsd": "file:<克隆目录>/packages/csharp"
+
+var tree = (Dictionary<string, object>)Gsd.Parse(File.ReadAllText("items.gsd"));
+var items = (List<object>)tree["items"];
+```
+
 ## 🗺️ 路线图
 
 - [x] 规范、规范形式写出器、JSON ⇄ GSD 往返
-- [x] TypeScript、Rust、Lua 读取器通过同一套样例
+- [x] TypeScript、Rust、Lua、C# 读取器通过同一套样例
 - [x] `@enum`、`@ref`、`@doc` 指令与工作区引用检查
 - [x] `@gsd/sheet` 组件与 GSD 编辑器（开发版）
 - [ ] 英文版规范
@@ -175,6 +184,7 @@ import "@gsd/sheet/style.css";
 pnpm test && pnpm typecheck
 (cd packages/rust && cargo test)
 (cd packages/lua && luajit test.lua)
+dotnet run --project "packages/csharp/Tests~"
 ```
 
 修改格式时，请在 [`fixtures/`](fixtures) 中添加所有读取器都能通过的样例。

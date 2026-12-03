@@ -14,6 +14,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-core%20%C2%B7%20sheet%20%C2%B7%20cli-3178C6?logo=typescript&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-reader-DEA584?logo=rust&logoColor=black)
 ![Lua](https://img.shields.io/badge/Lua%205.1%20%2F%20LuaJIT-reader-2C2D72?logo=lua&logoColor=white)
+![C#](https://img.shields.io/badge/C%23%20%2F%20Unity-reader-512BD4?logo=dotnet&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pre--release-orange)
 
 <img src="docs/assets/editor.png" alt="GSD エディタ：モンスターのシートでドロップの子シートを開いたところ" width="900">
@@ -146,6 +147,7 @@ Node 22 以上が必要（CLI は TypeScript のソースを直接実行する�
 | [`@gsd/sheet`](packages/sheet) | React | `<GsdBook>` — 1 ファイルをタブ付きシートで編集し、ネストはポップオーバーで、正規形テキストを出力 |
 | [`gsd`](packages/rust) | Rust | 読み込み：`gsd::parse(text)` → `serde_json::Value`、`gsd::from_str::<T>(text)` |
 | [`gsd.lua`](packages/lua) | Lua 5.1 / LuaJIT | 読み込み：`gsd.decode(text)` → JSON リーダーと同じツリー |
+| [`com.ljs0218.gsd`](packages/csharp) | C# / Unity | 読み込み：`Gsd.Parse(text)` → JSON リーダーと同じツリー（`Dictionary<string, object>`、`List<object>` など）、Unity パッケージ（netstandard2.1 / C# 9） |
 | [GSD エディタ](apps/editor) | Electron | デスクトップアプリ：ファイル・フォルダを開く、シートで編集、元に戻す、保存、参照チェック |
 
 ```tsx
@@ -156,10 +158,17 @@ import "@gsd/sheet/style.css";
          refs={(kind) => refOptions(ws, "items.gsd", kind)} theme="dark" />
 ```
 
+```csharp
+using GsdFormat;   // Unity: Packages/manifest.json に "com.ljs0218.gsd": "file:<クローン>/packages/csharp"
+
+var tree = (Dictionary<string, object>)Gsd.Parse(File.ReadAllText("items.gsd"));
+var items = (List<object>)tree["items"];
+```
+
 ## 🗺️ ロードマップ
 
 - [x] 仕様、正規形ライター、JSON ⇄ GSD 往復
-- [x] TypeScript・Rust・Lua のリーダーが同じサンプルを通過
+- [x] TypeScript・Rust・Lua・C# のリーダーが同じサンプルを通過
 - [x] `@enum`・`@ref`・`@doc` 指示子とワークスペースの参照チェック
 - [x] `@gsd/sheet` コンポーネントと GSD エディタ（開発ビルド）
 - [ ] 英語版の仕様
@@ -175,6 +184,7 @@ Issue と PR を歓迎します。送る前に：
 pnpm test && pnpm typecheck
 (cd packages/rust && cargo test)
 (cd packages/lua && luajit test.lua)
+dotnet run --project "packages/csharp/Tests~"
 ```
 
 形式を変える場合は、すべてのリーダーが通るサンプルを [`fixtures/`](fixtures) に追加してください。

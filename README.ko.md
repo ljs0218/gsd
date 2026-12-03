@@ -14,6 +14,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-core%20%C2%B7%20sheet%20%C2%B7%20cli-3178C6?logo=typescript&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-reader-DEA584?logo=rust&logoColor=black)
 ![Lua](https://img.shields.io/badge/Lua%205.1%20%2F%20LuaJIT-reader-2C2D72?logo=lua&logoColor=white)
+![C#](https://img.shields.io/badge/C%23%20%2F%20Unity-reader-512BD4?logo=dotnet&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pre--release-orange)
 
 <img src="docs/assets/editor.png" alt="GSD 에디터: 몬스터 시트에서 드랍 하위 시트를 띄운 모습" width="900">
@@ -146,6 +147,7 @@ Node 22 이상이 필요하다 (CLI 가 TypeScript 소스를 바로 돌린다).
 | [`@gsd/sheet`](packages/sheet) | React | `<GsdBook>` — 파일 하나를 탭 시트로 고치고, 중첩 칸은 팝오버로, 정규형 글을 내보낸다 |
 | [`gsd`](packages/rust) | Rust | 읽기: `gsd::parse(text)` → `serde_json::Value`, `gsd::from_str::<T>(text)` |
 | [`gsd.lua`](packages/lua) | Lua 5.1 / LuaJIT | 읽기: `gsd.decode(text)` → JSON 읽기와 같은 나무 |
+| [`com.ljs0218.gsd`](packages/csharp) | C# / Unity | 읽기: `Gsd.Parse(text)` → JSON 읽기와 같은 나무 (`Dictionary<string, object>`, `List<object>`, …), Unity 패키지 (netstandard2.1 / C# 9) |
 | [GSD 에디터](apps/editor) | Electron | 데스크톱 앱: 파일·폴더 열기, 시트로 고치기, 되돌리기, 저장, 참조 검사 |
 
 ```tsx
@@ -156,10 +158,17 @@ import "@gsd/sheet/style.css";
          refs={(kind) => refOptions(ws, "items.gsd", kind)} theme="dark" />
 ```
 
+```csharp
+using GsdFormat;   // Unity: Packages/manifest.json 에 "com.ljs0218.gsd": "file:<클론>/packages/csharp"
+
+var tree = (Dictionary<string, object>)Gsd.Parse(File.ReadAllText("items.gsd"));
+var items = (List<object>)tree["items"];
+```
+
 ## 🗺️ 로드맵
 
 - [x] 규칙, 정규형 쓰기, JSON ⇄ GSD 왕복
-- [x] TypeScript·Rust·Lua 읽기가 같은 표본 통과
+- [x] TypeScript·Rust·Lua·C# 읽기가 같은 표본 통과
 - [x] `@enum`·`@ref`·`@doc` 지시문과 작업 공간 참조 검사
 - [x] `@gsd/sheet` 컴포넌트와 GSD 에디터 (개발 빌드)
 - [ ] 영어 규칙 문서
@@ -175,6 +184,7 @@ import "@gsd/sheet/style.css";
 pnpm test && pnpm typecheck
 (cd packages/rust && cargo test)
 (cd packages/lua && luajit test.lua)
+dotnet run --project "packages/csharp/Tests~"
 ```
 
 형식을 바꾸면 모든 읽기가 통과하는 표본을 [`fixtures/`](fixtures) 에 더한다.

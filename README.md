@@ -14,6 +14,7 @@ Edit it like a sheet. Diff it like code. Read it like JSON.
 ![TypeScript](https://img.shields.io/badge/TypeScript-core%20%C2%B7%20sheet%20%C2%B7%20cli-3178C6?logo=typescript&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-reader-DEA584?logo=rust&logoColor=black)
 ![Lua](https://img.shields.io/badge/Lua%205.1%20%2F%20LuaJIT-reader-2C2D72?logo=lua&logoColor=white)
+![C#](https://img.shields.io/badge/C%23%20%2F%20Unity-reader-512BD4?logo=dotnet&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pre--release-orange)
 
 <img src="docs/assets/editor.png" alt="GSD Editor: a monsters sheet with the nested drops sheet open in a popover" width="900">
@@ -146,6 +147,7 @@ The full specification is [SPEC.md](SPEC.md) (Korean for now). Conformance sampl
 | [`@gsd/sheet`](packages/sheet) | React | `<GsdBook>` — edits one file as tabbed sheets with nested popovers, emits canonical text |
 | [`gsd`](packages/rust) | Rust | Reader: `gsd::parse(text)` → `serde_json::Value`, `gsd::from_str::<T>(text)` |
 | [`gsd.lua`](packages/lua) | Lua 5.1 / LuaJIT | Reader: `gsd.decode(text)` → the same tree a JSON reader gives |
+| [`com.ljs0218.gsd`](packages/csharp) | C# / Unity | Reader: `Gsd.Parse(text)` → the same tree a JSON reader gives (`Dictionary<string, object>`, `List<object>`, …); a Unity package, netstandard2.1 / C# 9 |
 | [GSD Editor](apps/editor) | Electron | Desktop app: open a file or folder, edit as sheets, undo, save, check references |
 
 ```tsx
@@ -156,10 +158,17 @@ import "@gsd/sheet/style.css";
          refs={(kind) => refOptions(ws, "items.gsd", kind)} theme="dark" />
 ```
 
+```csharp
+using GsdFormat;   // Unity: "com.ljs0218.gsd": "file:<clone>/packages/csharp" in Packages/manifest.json
+
+var tree = (Dictionary<string, object>)Gsd.Parse(File.ReadAllText("items.gsd"));
+var items = (List<object>)tree["items"];
+```
+
 ## 🗺️ Roadmap
 
 - [x] Spec, canonical writer, JSON ⇄ GSD round trip
-- [x] TypeScript, Rust and Lua readers passing the same fixtures
+- [x] TypeScript, Rust, Lua and C# readers passing the same fixtures
 - [x] `@enum`, `@ref`, `@doc` directives and workspace reference checks
 - [x] `@gsd/sheet` component and GSD Editor (dev build)
 - [ ] English specification
@@ -175,6 +184,7 @@ Issues and pull requests are welcome. Before sending a change:
 pnpm test && pnpm typecheck
 (cd packages/rust && cargo test)
 (cd packages/lua && luajit test.lua)
+dotnet run --project "packages/csharp/Tests~"
 ```
 
 A format change needs a fixture in [`fixtures/`](fixtures) that every reader passes.

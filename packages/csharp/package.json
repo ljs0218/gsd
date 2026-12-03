@@ -1,0 +1,13 @@
+{
+  "name": "com.ljs0218.gsd",
+  "version": "0.1.0",
+  "displayName": "GSD",
+  "description": "Reader for GSD — spreadsheet-shaped, typed, tree-capable plain text. Gsd.Parse(text) gives the same tree a JSON reader would (Dictionary<string, object>, List<object>, string, long, double, bool, null).",
+  "unity": "2021.3",
+  "license": "MIT",
+  "keywords": ["gsd", "data", "parser", "spreadsheet", "json"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ljs0218/gsd.git"
+  }
+}

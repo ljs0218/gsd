@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Runtime/ 의 소스를 Unity 와 같은 조건(.NET Standard 2.1, C# 9, nullable 끔)으로 컴파일해 보는 라이브러리.
+    폴더 이름 끝의 ~ 는 Unity 가 이 폴더를 읽지 않게 한다 (bin/obj 가 패키지에 섞이지 않는다).
+      dotnet build "packages/csharp/Dotnet~"
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Gsd</AssemblyName>
+    <RootNamespace>GsdFormat</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Runtime/**/*.cs" />
+  </ItemGroup>
+</Project>

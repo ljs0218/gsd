@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    공용 표본(fixtures/)과 examples/ 를 돌리는 콘솔 시험. 읽기 라이브러리는 netstandard2.1 / C# 9 로 빌드한 것을 쓴다.
+      실행: 저장소 뿌리에서 dotnet run, 프로젝트는 packages/csharp/Tests~ (README 참고)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Dotnet~/Gsd.csproj" />
+  </ItemGroup>
+</Project>
